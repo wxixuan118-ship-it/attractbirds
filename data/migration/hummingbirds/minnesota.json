@@ -1,0 +1,205 @@
+{
+ "group": "hummingbirds",
+ "state": "minnesota",
+ "stateName": "Minnesota",
+ "source": {
+  "name": "EOD – eBird Observation Dataset",
+  "publisher": "Cornell Lab of Ornithology",
+  "distributor": "GBIF.org",
+  "datasetKey": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+  "url": "https://www.gbif.org/dataset/4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "query": "occurrence/search?datasetKey=4fa7b334-ce0d-4e88-aaae-2e0c138d049e&country=US&stateProvince=Minnesota&taxonKey={gbifTaxonKey}&year={year}&facet=startDayOfYear&facetLimit=366"
+ },
+ "years": "2021,2025",
+ "retrievedAt": "2026-12-12",
+ "gates": {
+  "minRecordsTotal": 300,
+  "minRecordsPerYear": 30,
+  "minShareOfGroup": 0.03,
+  "yearRoundWinterRatio": 0.1,
+  "firstArrivalMaxWinterRatio": 0.01
+ },
+ "totalRecords": 11316624,
+ "totalByYear": [1910360,2109401,2269373,2382093,2645397],
+ "groupRecords": 63563,
+ "mainSpecies": "ruby-throated-hummingbird",
+ "species": [
+  {
+   "slug": "ruby-throated-hummingbird",
+   "commonName": "Ruby-throated Hummingbird",
+   "scientificName": "Archilochus colubris",
+   "gbifTaxonKey": 5228514,
+   "shareOfGroup": 0.996,
+   "status": "migratory",
+   "pattern": "spring",
+   "total": 63296,
+   "recordsPerYear": [12279,12330,12563,11623,14501],
+   "winterRatio": 0,
+   "dates": {
+    "firstArrivals": {
+     "median": "04-28",
+     "earliest": "04-26",
+     "latest": "05-02"
+    },
+    "typicalArrival": {
+     "median": "05-03",
+     "earliest": "05-02",
+     "latest": "05-06"
+    },
+    "peak": {
+     "median": "08-27",
+     "earliest": "08-23",
+     "latest": "08-29"
+    },
+    "departureUnderway": {
+     "median": "09-10",
+     "earliest": "09-10",
+     "latest": "09-11"
+    },
+    "nearlyGone": {
+     "median": "09-26",
+     "earliest": "09-23",
+     "latest": "09-27"
+    }
+   },
+   "feeder": {
+    "putOut": "04-19",
+    "takeDown": "10-10"
+   },
+   "byYear": [
+    {
+     "year": 2021,
+     "records": 12279,
+     "firstArrivals": "04-28",
+     "typicalArrival": "05-02",
+     "peak": "08-29",
+     "departureUnderway": "09-10",
+     "nearlyGone": "09-23"
+    },
+    {
+     "year": 2022,
+     "records": 12330,
+     "firstArrivals": "05-02",
+     "typicalArrival": "05-06",
+     "peak": "08-27",
+     "departureUnderway": "09-11",
+     "nearlyGone": "09-26"
+    },
+    {
+     "year": 2023,
+     "records": 12563,
+     "firstArrivals": "05-02",
+     "typicalArrival": "05-05",
+     "peak": "08-27",
+     "departureUnderway": "09-10",
+     "nearlyGone": "09-27"
+    },
+    {
+     "year": 2024,
+     "records": 11623,
+     "firstArrivals": "04-28",
+     "typicalArrival": "05-03",
+     "peak": "08-24",
+     "departureUnderway": "09-10",
+     "nearlyGone": "09-23"
+    },
+    {
+     "year": 2025,
+     "records": 14501,
+     "firstArrivals": "04-26",
+     "typicalArrival": "05-03",
+     "peak": "08-23",
+     "departureUnderway": "09-10",
+     "nearlyGone": "09-27"
+    }
+   ],
+   "daily": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0000096,0.0000211,0.0000418,0.0000769,0.0001536,0.0002089,0.0003329,0.0004444,0.0006405,0.0008556,0.0011382,0.0015352,0.0021458,0.0028972,0.0036287,0.0043864,0.0052177,0.0059429,0.0064934,0.0069483,0.0071954,0.0074789,0.007616,0.0079054,0.0081717,0.0083689,0.0085469,0.008788,0.0089698,0.0090835,0.0091058,0.009089,0.0091666,0.0091172,0.0090025,0.0089092,0.0088729,0.0086885,0.0085949,0.0084985,0.0083806,0.0083202,0.008207,0.0081355,0.0080512,0.0079707,0.0079078,0.007921,0.0078657,0.0078219,0.0078312,0.0079675,0.0079656,0.0079649,0.0080347,0.0079772,0.0080519,0.0081163,0.0079801,0.0081556,0.0081566,0.0079946,0.0079875,0.007991,0.0080814,0.0083463,0.0083394,0.0084158,0.0084809,0.008515,0.0085901,0.0084791,0.0083457,0.0082591,0.0082924,0.0084727,0.0087506,0.0086999,0.0087731,0.0089213,0.0090751,0.0092851,0.009368,0.009418,0.0096902,0.0097757,0.0098773,0.0101129,0.0102797,0.0106903,0.0109267,0.0111199,0.0116357,0.0119235,0.0121349,0.0122192,0.0122931,0.0126731,0.0131266,0.0132259,0.0135205,0.0138089,0.0140654,0.0144347,0.0146528,0.0146078,0.0150128,0.0155221,0.0157347,0.0164034,0.0166638,0.0170065,0.0174922,0.0180339,0.0181149,0.0185649,0.0187986,0.0192571,0.0196831,0.0200994,0.0202457,0.0206094,0.0208355,0.0208693,0.020933,0.0208296,0.0206744,0.0205124,0.0205065,0.0202478,0.0201664,0.0198745,0.0194704,0.0193892,0.0191712,0.0186323,0.0182744,0.0177178,0.0172764,0.0167768,0.0158592,0.0151368,0.0144763,0.013657,0.0128199,0.0118052,0.0110514,0.0100663,0.0087859,0.0075268,0.006505,0.0054576,0.0045821,0.0035956,0.0030547,0.002642,0.0022178,0.0018793,0.0016257,0.0013407,0.0011842,0.000988,0.0008278,0.0007119,0.0005741,0.0004582,0.000359,0.0002417,0.0001809,0.0001155,0.0001199,0.0000816,0.0000698,0.0000606,0.0000482,0.0000387,0.0000317,0.0000039,0.0000088,0.0000088,0.0000088,0.0000088,0.0000088,0.0000088,0.0000173,0.0000084,0.0000084,0.0000084,0.0000208,0.0000208,0.0000208,0.0000195,0.0000195,0.0000195,0.0000195,0.0000071,0.0000247,0.0000247,0.0000177,0.0000177,0.0000177,0.0000344,0.0000344,0.0000167,0.0000167,0.0000167,0.0000167,0.0000167,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+  }
+ ],
+ "areas": [
+  {
+   "key": "south",
+   "label": "South of 45.2°N (Twin Cities and south)",
+   "species": "ruby-throated-hummingbird",
+   "status": "migratory",
+   "pattern": "spring",
+   "total": 38817,
+   "recordsPerYear": [7703,7888,7804,6856,8566],
+   "winterRatio": 0,
+   "dates": {
+    "firstArrivals": {
+     "median": "04-28",
+     "earliest": "04-26",
+     "latest": "05-02"
+    },
+    "typicalArrival": {
+     "median": "05-03",
+     "earliest": "05-02",
+     "latest": "05-05"
+    },
+    "peak": {
+     "median": "08-30",
+     "earliest": "08-23",
+     "latest": "09-01"
+    },
+    "departureUnderway": {
+     "median": "09-12",
+     "earliest": "09-11",
+     "latest": "09-12"
+    },
+    "nearlyGone": {
+     "median": "09-26",
+     "earliest": "09-24",
+     "latest": "09-30"
+    }
+   },
+   "feeder": {
+    "putOut": "04-19",
+    "takeDown": "10-10"
+   }
+  },
+  {
+   "key": "north",
+   "label": "North of 46.7°N (Duluth and the north woods)",
+   "species": "ruby-throated-hummingbird",
+   "status": "migratory",
+   "pattern": "spring",
+   "total": 13769,
+   "recordsPerYear": [2759,2514,2710,2647,3139],
+   "winterRatio": 0,
+   "dates": {
+    "firstArrivals": {
+     "median": "05-03",
+     "earliest": "04-28",
+     "latest": "05-06"
+    },
+    "typicalArrival": {
+     "median": "05-07",
+     "earliest": "05-04",
+     "latest": "05-08"
+    },
+    "peak": {
+     "median": "08-16",
+     "earliest": "08-11",
+     "latest": "08-21"
+    },
+    "departureUnderway": {
+     "median": "09-04",
+     "earliest": "09-03",
+     "latest": "09-05"
+    },
+    "nearlyGone": {
+     "median": "09-17",
+     "earliest": "09-16",
+     "latest": "09-20"
+    }
+   },
+   "feeder": {
+    "putOut": "04-23",
+    "takeDown": "10-01"
+   }
+  }
+ ]
+}

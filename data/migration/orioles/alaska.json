@@ -1,0 +1,29 @@
+{
+ "group": "orioles",
+ "state": "alaska",
+ "stateName": "Alaska",
+ "source": {
+  "name": "EOD – eBird Observation Dataset",
+  "publisher": "Cornell Lab of Ornithology",
+  "distributor": "GBIF.org",
+  "datasetKey": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+  "url": "https://www.gbif.org/dataset/4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "query": "occurrence/search?datasetKey=4fa7b334-ce0d-4e88-aaae-2e0c138d049e&country=US&stateProvince=Alaska&taxonKey={gbifTaxonKey}&year={year}&facet=startDayOfYear&facetLimit=366"
+ },
+ "years": "2021,2025",
+ "retrievedAt": "2026-12-12",
+ "gates": {
+  "minRecordsTotal": 300,
+  "minRecordsPerYear": 30,
+  "minShareOfGroup": 0.03,
+  "yearRoundWinterRatio": 0.1,
+  "firstArrivalMaxWinterRatio": 0.01
+ },
+ "totalRecords": 2624448,
+ "totalByYear": [451769,448670,535682,572337,615990],
+ "groupRecords": 27,
+ "mainSpecies": null,
+ "species": []
+}

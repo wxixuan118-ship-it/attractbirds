@@ -115,7 +115,7 @@ export default function BirdsByLocationPage() {
         {/* What you'll find */}
         <section className="loc-section">
           <div className="loc-section-header">
-            <h2>What you'll find on each state page</h2>
+            <h2>What you&apos;ll find on each state page</h2>
             <p>Every state guide is packed with practical information for backyard birders and bird watchers</p>
           </div>
           <div className="module-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}>
@@ -123,7 +123,7 @@ export default function BirdsByLocationPage() {
               <div className="module-icon-wrap">🐦</div>
               <span className="module-number">01</span>
               <strong>Common Birds</strong>
-              <p>The species you're most likely to see in yards, parks, and neighborhoods—with photos, calls, and identification tips.</p>
+              <p>The species you&apos;re most likely to see in yards, parks, and neighborhoods—with photos, calls, and identification tips.</p>
             </div>
             <div className="module-card">
               <div className="module-icon-wrap">🏡</div>
@@ -166,8 +166,8 @@ export default function BirdsByLocationPage() {
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "32px", fontSize: "15px", lineHeight: 1.7, color: "var(--text-muted)" }}>
             <div>
               <p>
-                The birds you see depend almost entirely on where you live. California's 660+ species range from coastal
-                pelagic birds to Sierra Nevada mountain specialties, while Florida's subtropical wetlands host species
+                The birds you see depend almost entirely on where you live. California&apos;s 660+ species range from coastal
+                pelagic birds to Sierra Nevada mountain specialties, while Florida&apos;s subtropical wetlands host species
                 found nowhere else in the mainland United States. Texas sits at the crossroads of eastern and western
                 avifaunas, and its Lower Rio Grande Valley is home to Mexican species at their northern range limit.
               </p>
@@ -185,7 +185,7 @@ export default function BirdsByLocationPage() {
                 to your specific environment.
               </p>
               <p>
-                Whether you're setting up your first bird feeder, planning a birding trip, or trying to identify a
+                Whether you&apos;re setting up your first bird feeder, planning a birding trip, or trying to identify a
                 bird you spotted in your yard, start by selecting your state on the map above. For sightings reported in
                 the last few days, check{" "}
                 <a href="https://ebird.org/explore" rel="noopener noreferrer" target="_blank">eBird</a>, the Cornell Lab of Ornithology&rsquo;s checklist database that our state data comes from.

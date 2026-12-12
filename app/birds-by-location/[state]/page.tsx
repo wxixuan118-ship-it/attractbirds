@@ -9,8 +9,9 @@ import { US_STATES_DATA, MONTHS } from "../../../data/us-states-data";
 import { getStateContent, type StateContent } from "../../../data/state-content";
 import { getStateStaticParams, getStatePageData, type StateBirdEntry } from "../../../lib/location-repository";
 import { busiestMonths, occurrenceAttribution } from "../../../lib/occurrence-data";
-import { SITE } from "../../../lib/url-registry";
-import { birdInStateHref } from "../../../lib/indexing";
+import { SITE, URL_REGISTRY } from "../../../lib/url-registry";
+import { MIGRATION_GROUPS, migrationGroupInfo } from "../../../lib/migration-data";
+import { birdInStateHref, isMigrationStatePublished } from "../../../lib/indexing";
 import { getBirdImage } from "../../../lib/group-data";
 
 export function generateStaticParams() {
@@ -116,6 +117,7 @@ export default async function StatePage({
   if (!data) notFound();
 
   const { state, commonBirds, backyardBirds, totalSpecies, monthlyHighlights, occurrences } = data;
+  const migrations = MIGRATION_GROUPS.filter((group) => isMigrationStatePublished(group, state.slug));
   const content = getStateContent(stateSlug);
   const pageUrl = `${SITE.origin}/birds-by-location/${state.slug}`;
   const spots = content?.spots ?? state.topBirdingSpots.map((s) => ({ ...s, url: undefined }));
@@ -420,6 +422,9 @@ export default async function StatePage({
                   </>
                 ) : (
                   <>What to expect each month: migration arrivals, departures, and seasonal highlights.</>
+                )}
+                {migrations.length > 0 && (
+                  <>{" "}For single birds in detail, see {migrations.map((group, i) => <span key={group}>{i > 0 && " and "}<Link href={URL_REGISTRY.migration.state(group, state.slug)} style={{ color: "var(--green)", textDecoration: "underline" }}>when {migrationGroupInfo(group).plural} arrive in {state.name}</Link></span>)}.</>
                 )}
               </p>
             </div>

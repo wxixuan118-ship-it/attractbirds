@@ -5,7 +5,7 @@ import test from "node:test";
 const workerUrl = new URL("../dist/server/index.js", import.meta.url);
 const { default: worker } = await import(workerUrl.href);
 const source = await readFile(new URL("../lib/retired-paths.ts", import.meta.url), "utf8");
-const retired = [...source.matchAll(/^  "(\/[^"]+)",?$/gm)].map((match) => match[1]);
+const retired = [...source.matchAll(/^ {2}"(\/[^"]+)",?$/gm)].map((match) => match[1]);
 
 async function render(path) {
   return worker.fetch(
@@ -15,12 +15,14 @@ async function render(path) {
   );
 }
 
-test("all 128 retired URLs return real 404 responses", async () => {
-  assert.equal(retired.length, 128);
+test("all 126 retired URLs return real 404 responses", async () => {
+  assert.equal(retired.length, 126);
   for (const path of retired) {
     const response = await render(path);
     assert.equal(response.status, 404, path);
   }
+  // Retired in October 2026, brought back in December with the hummingbird migration pages.
+  for (const path of ["/tools/hummingbird-nectar-calculator", "/feeders/hummingbird-feeder"]) assert.equal((await render(path)).status, 200, path);
   assert.equal((await render("/birds")).status, 200);
   assert.equal((await render("/birds-by-location/california")).status, 200);
 });

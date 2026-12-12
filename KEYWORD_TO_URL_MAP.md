@@ -17,6 +17,16 @@
 | hummingbird feeder | `/feeders/hummingbird-feeder` | Feeder type | Index | Existing canonical route; no shorter duplicate |
 | jungle bird | none yet | Bird collection | Hold | Intent is ambiguous and global; requires scoped taxonomy and geography before publishing |
 | killdeer bird | `/birds/killdeer` | Bird species | Index | Reviewed identification, habitat, diet, nesting, and non-feeder guidance |
+| bird migration dates | `/migration` | Migration hub | Index | Method and limits; links the group pages |
+| when do hummingbirds arrive / hummingbird migration dates by state | `/migration/hummingbirds` | Migration group | Index | 50-state table and map; nectar recipe, cleaning and the two-week margins live only here |
+| when do hummingbirds arrive in {state} | `/migration/hummingbirds/{state}` | Migration state | Index | Twenty states so far, see `URL_REGISTRY.md`. Also owns "when do hummingbirds leave {state}", "when to put out hummingbird feeders in {state}" and "when to take down hummingbird feeders in {state}": do not create separate pages |
+| when do orioles arrive / oriole migration dates | `/migration/orioles` | Migration group | Index | 50-state table and map; oranges, nectar, jelly and cleaning are explained here once |
+| when do orioles arrive in {state} | `/migration/orioles/{state}` | Migration state | Index | Twenty states. Also owns "when do orioles leave {state}" |
+| birdhouse hole size chart / birdhouse dimensions | `/birdhouses` | Birdhouse hub | Index | Size table and general build advice. "How to attract birds to a birdhouse" stays with `/how-to-attract/birds-to-a-birdhouse` |
+| {bird} house dimensions / {bird} house plans | `/birdhouses/{bird}` | Birdhouse | Index | One bird, scale drawing and cut list |
+| can birds eat {food} | `/bird-food/{food}` | Food question | Index | Verdict, preparation, evidence level |
+| can {bird} eat {food} | `/bird-food/{food}/{bird}` | Food question | Index | Only where there is sourced material about that bird |
+| how to attract hummingbirds | `/how-to-attract/ruby-throated-hummingbird` | Species guide | Index | Planting and feeder setup; migration pages link to it and do not target this phrase |
 
 ## Rules for the 99,715-keyword export
 

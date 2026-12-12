@@ -102,7 +102,6 @@ export const RETIRED_PATHS = new Set<string>([
   "/feeders/for/sunflower-chips",
   "/feeders/for/tufted-titmouse",
   "/feeders/hopper-feeder",
-  "/feeders/hummingbird-feeder",
   "/feeders/platform-feeder",
   "/feeders/suet-feeder",
   "/feeders/tube-feeder",
@@ -127,7 +126,6 @@ export const RETIRED_PATHS = new Set<string>([
   "/seasonal-birds/winter",
   "/tools",
   "/tools/backyard-bird-finder",
-  "/tools/hummingbird-nectar-calculator",
 ]);
 
 export function isRetiredPath(pathname: string): boolean {

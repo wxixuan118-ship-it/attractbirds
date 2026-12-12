@@ -8,7 +8,10 @@ import { getBirdBySlug, isBirdIndexEligible, type BirdPageData } from "../../../
 import { birdEditorial } from "../../../data/editorial/birds";
 import { getStateOccurrences, classifyPresence, PRESENCE_LABEL, activeMonths } from "../../../lib/occurrence-data";
 import { US_STATES_DATA } from "../../../data/us-states-data";
-import { getPublishedBirdSlugs, getStatesWithBird, isBirdProfilePublished } from "../../../lib/indexing";
+import { getPublishedBirdSlugs, getPublishedFoodsForBirds, getPublishedMigrationStates, getStatesWithBird, isBirdProfilePublished, isBirdhousePublished } from "../../../lib/indexing";
+import { MIGRATION_GROUPS, getStateMigration } from "../../../lib/migration-data";
+import { foodArticles } from "../../../data/articles";
+import { URL_REGISTRY } from "../../../lib/url-registry";
 import { pluralizeBird } from "../../../lib/bird-names";
 import { resolveFeederFor } from "../../../lib/feeder-repository";
 import { getBirdPlantGuide } from "../../../lib/plant-repository";
@@ -95,6 +98,22 @@ function StatePages({ bird }: { bird: BirdPageData }) {
   );
 }
 
+/** Pages that answer one question about this bird: when it arrives, its birdhouse, what it can eat. Only published ones. */
+function BirdQuestions({ bird }: { bird: BirdPageData }) {
+  const links = [
+    ...MIGRATION_GROUPS.flatMap((group) => getPublishedMigrationStates(group).map((slug) => getStateMigration(group, slug)!).filter((data) => data.mainSpecies === bird.slug).map((data) => ({ href: URL_REGISTRY.migration.state(group, data.state), label: `${data.stateName} arrival dates` }))),
+    ...(isBirdhousePublished(bird.slug) ? [{ href: URL_REGISTRY.birdhouses.detail(bird.slug), label: `${bird.commonName} house dimensions` }] : []),
+    ...getPublishedFoodsForBirds().filter((p) => p.bird === bird.slug).map((p) => ({ href: URL_REGISTRY.foods.forBird(p.food, p.bird), label: `Can they eat ${foodArticles[p.food].food}?` })),
+  ];
+  if (links.length === 0) return null;
+  return (
+    <section className="loc-section">
+      <div className="loc-section-header"><h2>{bird.commonName}: more answers</h2><p>Arrival dates by state, nest box sizes and kitchen foods, each on a page of its own.</p></div>
+      <div className="city-pills">{links.map((l) => <Link key={l.href} href={l.href} className="city-pill" style={{ textDecoration: "none" }}>{l.label}</Link>)}</div>
+    </section>
+  );
+}
+
 export default async function BirdPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   if (!isBirdProfilePublished(slug)) notFound();
@@ -130,6 +149,7 @@ export default async function BirdPage({ params }: { params: Promise<{ slug: str
           <EditorialBody content={editorial}>
             <StateData bird={bird} />
             <StatePages bird={bird} />
+            <BirdQuestions bird={bird} />
             <section className="loc-section">
               <div className="loc-section-header"><h2>Attracting the {bird.commonName} to your yard</h2></div>
               <div className="content-grid">
@@ -158,5 +178,6 @@ export default async function BirdPage({ params }: { params: Promise<{ slug: str
     {isReviewed ? <div className="content-grid"><section className="info-block"><p className="eyebrow"><span /> Serve</p><h2>Best foods</h2><ul className="chip-list">{bird.foods.map((x) => <li key={x}>{x}</li>)}</ul><p>Offer fresh food in small amounts and clean feeding surfaces regularly.</p></section><section className="info-block"><p className="eyebrow"><span /> Plant</p><h2>Useful plants</h2><ul className="chip-list">{bird.plants.map((x) => <li key={x}>{x}</li>)}</ul><p>Confirm regional nativity and growing conditions before planting.</p></section><section className="info-block"><p className="eyebrow"><span /> Place</p><h2>Best feeders</h2><ul className="chip-list">{bird.feeders.map((x) => <li key={x}>{x}</li>)}</ul><p>Provide visibility, nearby escape cover, and an easy cleaning routine.</p></section><section className="info-block"><p className="eyebrow"><span /> Identify</p><h2>Field marks</h2><p>{bird.identification ?? "Identification guidance is under editorial review."}</p></section><section className="info-block"><p className="eyebrow"><span /> Nest</p><h2>Nesting habits</h2><p>{bird.nestType ? `${bird.nestType}${bird.nestLocations?.length ? `; commonly using ${bird.nestLocations.join(", ")}` : ""}.${bird.clutchSize ? ` Typical clutch: ${bird.clutchSize}.` : ""}` : "Nesting information is under review."}</p></section><section className="info-block"><p className="eyebrow"><span /> Season</p><h2>Movement</h2><p>{[bird.residentStatus, bird.migrationPattern && `Migration pattern: ${bird.migrationPattern}`].filter(Boolean).map((x) => `${x}.`).join(" ") || "Seasonal movement information is under review."}</p></section><section className="info-block wide"><h2>Plan responsibly for {bird.commonName}</h2><p>Use this profile as a starting point, then confirm local range, seasonality, and species-specific feeding guidance before changing your yard.</p>{bird.sourceUrl && <p><a href={bird.sourceUrl} target="_blank" rel="noreferrer">View the AOS taxonomy record ↗</a></p>}<Link className="button button-primary" href="/#planner">Create my local plan <span>→</span></Link></section></div> : null}
     <StateData bird={bird} />
     <StatePages bird={bird} />
+            <BirdQuestions bird={bird} />
   </main><Footer /></div>;
 }

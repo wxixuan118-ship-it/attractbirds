@@ -39,6 +39,7 @@ const STEP_GUIDES = [
   { label: "Bird bath guide", href: URL_REGISTRY.howTo.guide("birds-to-a-bird-bath") },
   { label: "Native plants for birds", href: URL_REGISTRY.plants.hub },
   { label: "Birdhouse guide", href: URL_REGISTRY.howTo.guide("birds-to-a-birdhouse") },
+  { label: "Birdhouse hole size chart", href: URL_REGISTRY.birdhouses.hub },
   { label: "Feeder safety guide", href: URL_REGISTRY.howTo.guide("birds-to-a-feeder") },
 ];
 
@@ -195,6 +196,7 @@ export default async function Home() {
         <section className="home-wrap home-section home-section-tight">
           <div className="home-section-head">
             <h2>Backyard birds season by season</h2>
+            <Link href={URL_REGISTRY.migration.hub} className="home-link">Bird migration dates →</Link>
             <Link href={URL_REGISTRY.seasonal.hub} className="home-link">All seasons →</Link>
           </div>
           <div className="home-card-grid">

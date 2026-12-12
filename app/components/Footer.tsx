@@ -8,6 +8,7 @@ const links = {
     { label: "Bird Encyclopedia", href: "/birds" },
     { label: "By Location", href: "/birds-by-location" },
     { label: "Seasonal Birds", href: "/seasonal-birds" },
+    { label: "Migration Dates", href: URL_REGISTRY.migration.hub },
     { label: "Attraction Guides", href: "/birds" },
     { label: "Oriole Birds", href: URL_REGISTRY.birds.oriole },
   ],
@@ -239,6 +240,7 @@ export function Footer({ showPartners = false, showDirectory = false }: { showPa
               />
             </a>
             {/* Markup kept identical to TinyLaunch's snippet so their badge verifier can match it. */}
+            {/* eslint-disable-next-line react/jsx-no-target-blank */}
             <a href="https://tinylaunch.com" target="_blank" rel="noopener">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -248,6 +250,7 @@ export function Footer({ showPartners = false, showDirectory = false }: { showPa
               />
             </a>
             {/* Markup kept identical to Whatsthebigdata's snippet so their badge verifier can match it. */}
+            {/* eslint-disable-next-line react/jsx-no-target-blank */}
             <a href="https://whatsthebigdata.com/ai-tools/" target="_blank" rel="noopener" title="Whatsthebigdata AI Tools Directory">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -325,7 +328,7 @@ export function Footer({ showPartners = false, showDirectory = false }: { showPa
         )}
         <div className="footer-bottom">
           <span>© 2026 {SITE.brand}. All rights reserved.</span>
-          <span>Built for birds. Backed by science.</span>
+          <span>Built for birds. Backed by science. <Link href={URL_REGISTRY.imageCredits}>Image credits</Link></span>
         </div>
       </div>
     </footer>

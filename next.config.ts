@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Serve <title>, canonical and robots inside <head> to every client. By default the
+  // framework streams them into <body> on routes with an async generateMetadata, and a
+  // canonical link outside <head> is ignored by crawlers that do not run JavaScript.
+  htmlLimitedBots: /.*/,
   async redirects() {
     return [
       {

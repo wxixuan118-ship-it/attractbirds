@@ -17,6 +17,10 @@ import { birdEditorial } from "../data/editorial/birds";
 import { GSC_LOCATION_PAGES } from "../data/gsc-location-pages";
 import { BIRD_GROUP_BY_SLUG } from "../data/bird-groups";
 import { classifyPresence, getStateOccurrences, OCCURRENCE_STATES } from "./occurrence-data";
+import { getStateMigration, mainMigrant, MIGRATION_GROUPS, type MigrationGroup } from "./migration-data";
+import { getMigrationContent } from "../data/migration-content";
+import { birdFoodArticles, birdhouseArticles, foodArticles } from "../data/articles";
+import { NEST_BOX_BY_SLUG } from "../data/nest-boxes";
 import { getBirdSnapshot, isBirdIndexEligible } from "./bird-repository";
 
 /** Bird slugs that once had State × bird pages; those URLs now redirect (see retiredLocationRedirect). */
@@ -107,6 +111,68 @@ export function getPublishedBirdSlugs(): Set<string> {
 export function isBirdProfilePublished(slug: string): boolean {
   return getPublishedBirdSlugs().has(slug);
 }
+
+// ─── Migration dates ───────────────────────────────────────────
+
+/**
+ * States whose /migration/[group]/[state] page passed all six gates of
+ * scripts/quality-gate.mjs (PSEO_EXPANSION_PLAN.md section 1). A state is added
+ * here by hand after the gate has run on the built page; every other state stays
+ * a row in the table on /migration/[group], returns 404 and gets no link.
+ */
+const MIGRATION_PUBLISH_LIST: Record<MigrationGroup, readonly string[]> = {
+  hummingbirds: ["alabama", "arizona", "colorado", "georgia", "illinois", "kentucky", "michigan", "minnesota", "missouri", "new-york", "north-carolina", "ohio", "oregon", "pennsylvania", "south-carolina", "tennessee", "texas", "virginia", "washington", "wisconsin"],
+  orioles: ["arizona", "california", "colorado", "georgia", "illinois", "indiana", "iowa", "massachusetts", "michigan", "minnesota", "missouri", "new-york", "north-carolina", "ohio", "pennsylvania", "tennessee", "texas", "virginia", "washington", "wisconsin"],
+};
+
+/** Data gates (plan section 2.4), repeated here so a data refresh cannot keep a page that no longer qualifies. */
+const MIN_MIGRATION_RECORDS = 300;
+const MIN_MIGRATION_RECORDS_PER_YEAR = 30;
+const MAX_WINTER_RATIO = 0.1;
+
+export function isMigrationStatePublished(group: MigrationGroup, stateSlug: string): boolean {
+  if (!MIGRATION_PUBLISH_LIST[group].includes(stateSlug) || !getMigrationContent(group, stateSlug)) return false;
+  const data = getStateMigration(group, stateSlug);
+  const main = data && mainMigrant(data);
+  return Boolean(main && main.status === "migratory" && main.total >= MIN_MIGRATION_RECORDS && Math.min(...main.recordsPerYear) >= MIN_MIGRATION_RECORDS_PER_YEAR && (main.winterRatio ?? 1) < MAX_WINTER_RATIO);
+}
+
+export function getPublishedMigrationStates(group: MigrationGroup): string[] {
+  return MIGRATION_PUBLISH_LIST[group].filter((state) => isMigrationStatePublished(group, state));
+}
+
+/** Every published /migration/[group]/[state] as route params. */
+export function getMigrationStateParams(): { group: MigrationGroup; state: string }[] {
+  return MIGRATION_GROUPS.flatMap((group) => getPublishedMigrationStates(group).map((state) => ({ group, state })));
+}
+
+// ─── Birdhouses and bird-food questions ────────────────────────
+
+/**
+ * Publish lists for the article families. As with migration pages, a slug is
+ * added by hand after scripts/quality-gate.mjs has passed on the built page;
+ * every other bird or food returns 404 and is never linked.
+ */
+const BIRDHOUSE_PUBLISH_LIST: readonly string[] = ["eastern-bluebird", "mountain-bluebird", "house-wren", "carolina-wren", "bewicks-wren", "black-capped-chickadee", "tufted-titmouse", "white-breasted-nuthatch", "tree-swallow", "violet-green-swallow", "purple-martin", "great-crested-flycatcher", "ash-throated-flycatcher", "prothonotary-warbler", "downy-woodpecker", "northern-flicker", "eastern-screech-owl", "barn-owl", "american-kestrel", "wood-duck"];
+const FOOD_PUBLISH_LIST: readonly string[] = ["bread", "oats", "rice", "popcorn", "peanut-butter", "apples", "grapes", "bananas", "blueberries", "strawberries", "oranges", "watermelon", "raisins", "pumpkin-seeds", "eggshells", "cheese", "potatoes", "cereal", "chocolate", "avocado"];
+/** "food/bird". */
+const FOOD_FOR_BIRD_PUBLISH_LIST: readonly string[] = ["apples/american-robin", "blueberries/american-robin", "grapes/american-robin", "raisins/american-robin", "bread/american-robin", "grapes/northern-cardinal", "popcorn/northern-cardinal", "pumpkin-seeds/northern-cardinal", "apples/northern-cardinal", "peanut-butter/blue-jay", "eggshells/blue-jay", "oranges/baltimore-oriole", "grapes/baltimore-oriole", "raisins/eastern-bluebird", "blueberries/eastern-bluebird", "oats/mourning-dove", "rice/mourning-dove", "peanut-butter/black-capped-chickadee", "peanut-butter/downy-woodpecker", "bananas/ruby-throated-hummingbird"];
+
+export function isBirdhousePublished(bird: string): boolean {
+  return BIRDHOUSE_PUBLISH_LIST.includes(bird) && Boolean(birdhouseArticles[bird] && NEST_BOX_BY_SLUG[bird]);
+}
+export const getPublishedBirdhouses = (): string[] => BIRDHOUSE_PUBLISH_LIST.filter(isBirdhousePublished);
+
+export function isFoodPublished(food: string): boolean {
+  return FOOD_PUBLISH_LIST.includes(food) && Boolean(foodArticles[food]);
+}
+export const getPublishedFoods = (): string[] => FOOD_PUBLISH_LIST.filter(isFoodPublished);
+
+/** A bird × food page also needs its food page, which is its parent. */
+export function isFoodForBirdPublished(food: string, bird: string): boolean {
+  return FOOD_FOR_BIRD_PUBLISH_LIST.includes(`${food}/${bird}`) && Boolean(birdFoodArticles[`${food}/${bird}`]) && isFoodPublished(food);
+}
+export const getPublishedFoodsForBirds = (): { food: string; bird: string }[] => FOOD_FOR_BIRD_PUBLISH_LIST.map((key) => { const [food, bird] = key.split("/"); return { food, bird }; }).filter(({ food, bird }) => isFoodForBirdPublished(food, bird));
 
 // ─── Links ─────────────────────────────────────────────────────
 

@@ -1,0 +1,205 @@
+{
+ "group": "hummingbirds",
+ "state": "wisconsin",
+ "stateName": "Wisconsin",
+ "source": {
+  "name": "EOD – eBird Observation Dataset",
+  "publisher": "Cornell Lab of Ornithology",
+  "distributor": "GBIF.org",
+  "datasetKey": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+  "url": "https://www.gbif.org/dataset/4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "query": "occurrence/search?datasetKey=4fa7b334-ce0d-4e88-aaae-2e0c138d049e&country=US&stateProvince=Wisconsin&taxonKey={gbifTaxonKey}&year={year}&facet=startDayOfYear&facetLimit=366"
+ },
+ "years": "2021,2025",
+ "retrievedAt": "2026-12-12",
+ "gates": {
+  "minRecordsTotal": 300,
+  "minRecordsPerYear": 30,
+  "minShareOfGroup": 0.03,
+  "yearRoundWinterRatio": 0.1,
+  "firstArrivalMaxWinterRatio": 0.01
+ },
+ "totalRecords": 14882387,
+ "totalByYear": [2549671,2819086,3072631,3091792,3349207],
+ "groupRecords": 84339,
+ "mainSpecies": "ruby-throated-hummingbird",
+ "species": [
+  {
+   "slug": "ruby-throated-hummingbird",
+   "commonName": "Ruby-throated Hummingbird",
+   "scientificName": "Archilochus colubris",
+   "gbifTaxonKey": 5228514,
+   "shareOfGroup": 0.994,
+   "status": "migratory",
+   "pattern": "spring",
+   "total": 83837,
+   "recordsPerYear": [15870,16775,17070,15695,18427],
+   "winterRatio": 0,
+   "dates": {
+    "firstArrivals": {
+     "median": "04-26",
+     "earliest": "04-22",
+     "latest": "05-01"
+    },
+    "typicalArrival": {
+     "median": "05-01",
+     "earliest": "04-28",
+     "latest": "05-05"
+    },
+    "peak": {
+     "median": "08-27",
+     "earliest": "08-21",
+     "latest": "09-03"
+    },
+    "departureUnderway": {
+     "median": "09-12",
+     "earliest": "09-09",
+     "latest": "09-13"
+    },
+    "nearlyGone": {
+     "median": "09-28",
+     "earliest": "09-26",
+     "latest": "09-30"
+    }
+   },
+   "feeder": {
+    "putOut": "04-17",
+    "takeDown": "10-12"
+   },
+   "byYear": [
+    {
+     "year": 2021,
+     "records": 15870,
+     "firstArrivals": "04-26",
+     "typicalArrival": "05-01",
+     "peak": "08-27",
+     "departureUnderway": "09-10",
+     "nearlyGone": "09-28"
+    },
+    {
+     "year": 2022,
+     "records": 16775,
+     "firstArrivals": "04-23",
+     "typicalArrival": "05-02",
+     "peak": "08-27",
+     "departureUnderway": "09-13",
+     "nearlyGone": "09-28"
+    },
+    {
+     "year": 2023,
+     "records": 17070,
+     "firstArrivals": "05-01",
+     "typicalArrival": "05-05",
+     "peak": "09-03",
+     "departureUnderway": "09-13",
+     "nearlyGone": "09-29"
+    },
+    {
+     "year": 2024,
+     "records": 15695,
+     "firstArrivals": "04-26",
+     "typicalArrival": "04-30",
+     "peak": "08-27",
+     "departureUnderway": "09-09",
+     "nearlyGone": "09-26"
+    },
+    {
+     "year": 2025,
+     "records": 18427,
+     "firstArrivals": "04-22",
+     "typicalArrival": "04-28",
+     "peak": "08-21",
+     "departureUnderway": "09-12",
+     "nearlyGone": "09-30"
+    }
+   ],
+   "daily": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0000032,0.0000056,0.0000056,0.0000076,0.0000076,0.0000115,0.0000138,0.0000288,0.0000429,0.000061,0.0000829,0.000127,0.0002114,0.000308,0.0004144,0.0005989,0.0008572,0.0011194,0.0014218,0.0016841,0.0020728,0.0025525,0.0031112,0.0036441,0.0042354,0.0048462,0.0054682,0.0059965,0.0064946,0.0068426,0.0071577,0.0074151,0.007585,0.0079086,0.0081214,0.0081759,0.0082785,0.008466,0.0087115,0.0088935,0.0090774,0.0092839,0.0094652,0.009483,0.0094126,0.0092078,0.0090486,0.0088103,0.0086418,0.0085178,0.008614,0.0085617,0.0087121,0.0087613,0.0087281,0.0087346,0.008743,0.0088198,0.0088551,0.0088033,0.0089387,0.0090098,0.0091051,0.0092138,0.0091881,0.0093264,0.0094488,0.009453,0.0096104,0.009645,0.0097697,0.0098028,0.0099406,0.0100163,0.010171,0.0101627,0.0103442,0.0103081,0.0103855,0.0103578,0.0102345,0.010091,0.0099705,0.0096887,0.0096261,0.009615,0.0096066,0.0097733,0.0099844,0.0104347,0.0106901,0.0110828,0.0111761,0.0115114,0.0117186,0.0119161,0.011902,0.0123477,0.0125074,0.0128865,0.0129253,0.0131576,0.0134717,0.0138933,0.0140237,0.0143878,0.0145597,0.0148287,0.0151689,0.0154451,0.0156771,0.0159828,0.0161355,0.0164176,0.0166907,0.0172055,0.0175186,0.017505,0.0173068,0.0176623,0.0181069,0.0182798,0.0182984,0.0185158,0.0190356,0.0196952,0.0197603,0.0199775,0.020448,0.0207303,0.0208285,0.0208588,0.0211242,0.0211628,0.0213189,0.021375,0.0211273,0.0209402,0.0209184,0.0207577,0.0206782,0.0202402,0.0199251,0.0197718,0.0196913,0.0191784,0.0186782,0.01842,0.0179856,0.0172458,0.0166323,0.0160368,0.0155632,0.0148885,0.0139098,0.0130423,0.0124186,0.011405,0.010313,0.0094198,0.0084625,0.0076061,0.0069306,0.0062167,0.0055824,0.0049237,0.0042575,0.0036393,0.0031645,0.0025424,0.0019784,0.0016542,0.0013984,0.0011546,0.0009758,0.0008132,0.0006941,0.0006283,0.000578,0.0005521,0.0004835,0.0004457,0.0004037,0.0003728,0.0003363,0.0002819,0.000209,0.0001729,0.0001411,0.0001078,0.0000759,0.0000761,0.0000567,0.0000474,0.0000289,0.0000269,0.0000269,0.0000269,0.0000056,0.0000056,0.0000056,0.0000056,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+  }
+ ],
+ "areas": [
+  {
+   "key": "south",
+   "label": "South of 43.5°N (Milwaukee, Madison)",
+   "species": "ruby-throated-hummingbird",
+   "status": "migratory",
+   "pattern": "spring",
+   "total": 37240,
+   "recordsPerYear": [6995,7669,7819,6547,8210],
+   "winterRatio": 0,
+   "dates": {
+    "firstArrivals": {
+     "median": "04-25",
+     "earliest": "04-21",
+     "latest": "05-02"
+    },
+    "typicalArrival": {
+     "median": "05-01",
+     "earliest": "04-27",
+     "latest": "05-05"
+    },
+    "peak": {
+     "median": "09-05",
+     "earliest": "08-27",
+     "latest": "09-14"
+    },
+    "departureUnderway": {
+     "median": "09-16",
+     "earliest": "09-12",
+     "latest": "09-17"
+    },
+    "nearlyGone": {
+     "median": "10-03",
+     "earliest": "09-30",
+     "latest": "10-04"
+    }
+   },
+   "feeder": {
+    "putOut": "04-17",
+    "takeDown": "10-17"
+   }
+  },
+  {
+   "key": "north",
+   "label": "North of 45.5°N (Lake Superior, the Northwoods)",
+   "species": "ruby-throated-hummingbird",
+   "status": "migratory",
+   "pattern": "spring",
+   "total": 13208,
+   "recordsPerYear": [2392,2523,2647,2899,2747],
+   "winterRatio": 0,
+   "dates": {
+    "firstArrivals": {
+     "median": "05-01",
+     "earliest": "04-29",
+     "latest": "05-04"
+    },
+    "typicalArrival": {
+     "median": "05-04",
+     "earliest": "05-02",
+     "latest": "05-06"
+    },
+    "peak": {
+     "median": "08-11",
+     "earliest": "08-08",
+     "latest": "08-25"
+    },
+    "departureUnderway": {
+     "median": "09-02",
+     "earliest": "09-01",
+     "latest": "09-04"
+    },
+    "nearlyGone": {
+     "median": "09-14",
+     "earliest": "09-14",
+     "latest": "09-17"
+    }
+   },
+   "feeder": {
+    "putOut": "04-20",
+    "takeDown": "09-28"
+   }
+  }
+ ]
+}

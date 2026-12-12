@@ -4,7 +4,7 @@ import { OCCURRENCE_STATES } from "../../lib/occurrence-data";
 import { URL_REGISTRY } from "../../lib/url-registry";
 
 /** [column, row] of each state on a 12 × 8 tile-grid map of the U.S. */
-const TILES: Record<string, [number, number]> = {
+export const TILES: Record<string, [number, number]> = {
   AK: [1, 1], ME: [12, 1],
   WI: [7, 2], VT: [11, 2], NH: [12, 2],
   WA: [2, 3], ID: [3, 3], MT: [4, 3], ND: [5, 3], MN: [6, 3], IL: [7, 3], MI: [8, 3], NY: [10, 3], MA: [11, 3],

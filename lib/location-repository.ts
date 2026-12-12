@@ -315,7 +315,7 @@ async function hydrateStatePageData(state: USState): Promise<StatePageData> {
     .orderBy(orm.asc(schema.birds.commonName));
 
   let birds: StateBirdEntry[] = [];
-  let monthlyHighlights: MonthlyHighlight[] = [];
+  const monthlyHighlights: MonthlyHighlight[] = [];
 
   if (locationId && birdRows.length > 0) {
     // Get monthly occurrence stats for this location

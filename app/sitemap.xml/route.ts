@@ -9,7 +9,8 @@ import { attractionGuides, attractionGuidePath } from "../../data/attraction-gui
 import { birdEditorial } from "../../data/editorial/birds";
 import { SITE, URL_REGISTRY } from "../../lib/url-registry";
 import { speciesAttractionGuides } from "../../data/species-attraction-guides";
-import { getPublishedBirdSlugs } from "../../lib/indexing";
+import { getMigrationStateParams, getPublishedBirdhouses, getPublishedBirdSlugs, getPublishedFoods, getPublishedFoodsForBirds, getPublishedMigrationStates } from "../../lib/indexing";
+import { MIGRATION_GROUPS } from "../../lib/migration-data";
 import LASTMOD from "../../data/lastmod.json";
 import { isRetiredPath } from "../../lib/retired-paths";
 
@@ -17,7 +18,7 @@ const ORIGIN = SITE.origin;
 const FILE_DATES = LASTMOD as Record<string, string>;
 
 function escapeXml(value: string) {
-  return value.replace(/[<>&'\"]/g, (character) => ({
+  return value.replace(/[<>&'"]/g, (character) => ({
     "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;",
   })[character] ?? character);
 }
@@ -28,7 +29,7 @@ function escapeXml(value: string) {
  * chrome (header, footer, layout) is deliberately not a source.
  */
 function sourcesFor(path: string): string[] {
-  const [, a = "", b = ""] = path.split("/");
+  const [, a = "", b = "", c = ""] = path.split("/");
   switch (a) {
     case "":
       return ["app/page.tsx", "data/editorial/misc.ts"];
@@ -52,9 +53,17 @@ function sourcesFor(path: string): string[] {
     case "tools":
       return [b ? `app/tools/${b}/page.tsx` : "app/tools/page.tsx"];
     case "bird-food":
-      return ["app/bird-food/page.tsx", "data/editorial/misc.ts"];
+      if (!b) return ["app/bird-food/page.tsx", "data/editorial/misc.ts"];
+      return c ? ["app/bird-food/[food]/[bird]/page.tsx", "app/components/FoodArticle.tsx", `data/articles/bird-foods/${b}-${c}.ts`] : ["app/bird-food/[food]/page.tsx", "app/components/FoodArticle.tsx", `data/articles/foods/${b}.ts`];
+    case "birdhouses":
+      if (!b) return ["app/birdhouses/page.tsx", "data/nest-boxes.ts"];
+      return ["app/birdhouses/[bird]/page.tsx", "app/components/BirdhousePlan.tsx", "data/nest-boxes.ts", `data/articles/birdhouses/${b}.ts`];
     case "bird-problems":
       return [`app/bird-problems/${b}/page.tsx`, "data/editorial/misc.ts"];
+    case "migration":
+      if (!b) return ["app/migration/page.tsx", "data/migration-content/hubs.ts", "app/components/Migration.tsx"];
+      if (!c) return [`app/migration/${b}/page.tsx`, "data/migration-content/hubs.ts", "app/components/Migration.tsx", `data/migration/${b}/ohio.json`];
+      return ["app/migration/[group]/[state]/page.tsx", "app/components/Migration.tsx", `data/migration/${b}/${c}.json`, `data/migration-content/${b}/${c}.ts`];
     default:
       return [];
   }
@@ -84,7 +93,15 @@ export async function GET() {
     URL_REGISTRY.tools.nectarCalculator,
     URL_REGISTRY.tools.birdFinder,
     "/plants",
+    URL_REGISTRY.migration.hub,
+    ...MIGRATION_GROUPS.filter((group) => getPublishedMigrationStates(group).length).map((group) => URL_REGISTRY.migration.group(group)),
   ]);
+
+  if (getPublishedBirdhouses().length) paths.add(URL_REGISTRY.birdhouses.hub);
+  for (const bird of getPublishedBirdhouses()) paths.add(URL_REGISTRY.birdhouses.detail(bird));
+  for (const food of getPublishedFoods()) paths.add(URL_REGISTRY.foods.detail(food));
+  for (const { food, bird } of getPublishedFoodsForBirds()) paths.add(URL_REGISTRY.foods.forBird(food, bird));
+  for (const { group, state } of getMigrationStateParams()) paths.add(URL_REGISTRY.migration.state(group, state));
 
   for (const slug of getPublishedBirdSlugs()) paths.add(`/birds/${slug}`);
   for (const guide of attractionGuides) paths.add(attractionGuidePath(guide));
