@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "./SafeLink";
 import { NEST_BOXES, buildPlan, inches, millimeters, span, type NestBox } from "../../data/nest-boxes";
 import { isBirdhousePublished } from "../../lib/indexing";
 import { SITE, URL_REGISTRY } from "../../lib/url-registry";

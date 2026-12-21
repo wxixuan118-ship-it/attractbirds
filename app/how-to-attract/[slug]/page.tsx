@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "../../components/SafeLink";
 import { notFound } from "next/navigation";
 import { Header } from "../../components/Header";
 import { Footer } from "../../components/Footer";
@@ -100,7 +100,7 @@ export default async function AttractionGuidePage({ params }: { params: Promise<
     const bird = speciesAttractionBySlug[slug] ? slug : null;
     return (
       <EditorialPage content={ed} eyebrow={bird ? "How to attract · species guide" : "How to attract · guide"} breadcrumbs={[{ name: "How to attract", path: "/how-to-attract" }, { name: ed.title.split(":")[0].replace(/^How to Attract /, ""), path: ed.path }]}>
-        {bird && <section className="loc-section"><div className="loc-section-header"><h2>Related guides for this bird</h2></div><div className="chip-list">{isBirdProfilePublished(bird) && <a href={`/birds/${bird}`}>Species profile →</a>}{resolveFeederFor(bird) && <a href={`/feeders/for/${bird}`}>Feeder guide →</a>}{getBirdPlantGuide(bird) && <a href={`/plants/for/${bird}`}>Plant guide →</a>}</div></section>}
+        {bird && <section className="loc-section"><div className="loc-section-header"><h2>Related guides for this bird</h2></div><div className="chip-list">{isBirdProfilePublished(bird) && <Link href={`/birds/${bird}`}>Species profile →</Link>}{resolveFeederFor(bird) && <Link href={`/feeders/for/${bird}`}>Feeder guide →</Link>}{getBirdPlantGuide(bird) && <Link href={`/plants/for/${bird}`}>Plant guide →</Link>}</div></section>}
         {GUIDE_RELATED[slug] && <section className="loc-section"><div className="loc-section-header"><h2>Next steps for this guide</h2></div><div className="chip-list">{GUIDE_RELATED[slug].map((item) => <Link href={item.href} key={item.href}>{item.label} →</Link>)}</div></section>}
         <HowToLinks exclude={[ed.path]} />
       </EditorialPage>

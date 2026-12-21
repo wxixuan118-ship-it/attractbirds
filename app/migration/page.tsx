@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "../components/SafeLink";
 import { MigrationHubPage, SeasonCurve } from "../components/Migration";
 import { migrationHub } from "../../data/migration-content/hubs";
 import { getPublishedMigrationStates } from "../../lib/indexing";

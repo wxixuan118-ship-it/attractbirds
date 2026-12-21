@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "../../components/SafeLink";
 import { Header } from "../../components/Header";
 import { Footer } from "../../components/Footer";
 export const metadata:Metadata={title:"Plants That Attract Hummingbirds",description:"Choose nectar-rich, region-appropriate flowers that attract hummingbirds across the growing season.",alternates:{canonical:"/plants/for/ruby-throated-hummingbird"},robots:{index:false,follow:true}};

@@ -1,4 +1,5 @@
-import Link from "next/link";
+import Link from "./SafeLink";
+import { isLiveHref } from "../../lib/retired-paths";
 import { US_STATES_DATA } from "../../data/us-states-data";
 import { OCCURRENCE_STATES } from "../../lib/occurrence-data";
 import { URL_REGISTRY } from "../../lib/url-registry";
@@ -15,13 +16,15 @@ export const TILES: Record<string, [number, number]> = {
   HI: [1, 8], TX: [5, 8], FL: [10, 8],
 };
 
-/** Every state as a linked tile; states ranked from eBird records are filled. */
+/** The U.S. as tiles. States with a live guide are links; those ranked from eBird records are filled. */
 export function StateTileMap() {
   return (
     <div className="state-tile-map">
       {US_STATES_DATA.map((state) => {
         const [col, row] = TILES[state.abbr];
         const ranked = OCCURRENCE_STATES.includes(state.slug);
+        const position = { gridColumn: col, gridRow: row };
+        if (!isLiveHref(URL_REGISTRY.locations.state(state.slug))) return <span key={state.slug} className="state-tile is-empty" style={position} title={`${state.name}: no guide yet`}>{state.abbr}</span>;
         return (
           <Link
             key={state.slug}
@@ -29,7 +32,7 @@ export function StateTileMap() {
             title={`Birds in ${state.name}`}
             aria-label={`Birds in ${state.name}`}
             className={ranked ? "state-tile is-ranked" : "state-tile"}
-            style={{ gridColumn: col, gridRow: row }}
+            style={position}
           >
             {state.abbr}
           </Link>

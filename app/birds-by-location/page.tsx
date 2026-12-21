@@ -1,3 +1,5 @@
+import Link from "../components/SafeLink";
+import { isLiveHref } from "../../lib/retired-paths";
 import type { Metadata } from "next";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
@@ -6,8 +8,11 @@ import { US_STATES_DATA, REGIONS } from "../../data/us-states-data";
 import { getBirdImage } from "../../lib/group-data";
 import { SITE } from "../../lib/url-registry";
 
-const title = "Birds by State: Backyard Birds in All 50 U.S. States";
-const description = "Birds by state: the common backyard birds, monthly calendar and best birding spots for all 50 U.S. states, with eBird data for the states we have analysed.";
+/** States with a published guide. */
+const guides = US_STATES_DATA.filter((s) => isLiveHref(`/birds-by-location/${s.slug}`));
+
+const title = "Birds by State: Backyard Bird Guides and Calendars";
+const description = `Birds by state: the common backyard birds, monthly calendar and best birding spots for ${guides.length} U.S. states, with eBird data where we have analysed it.`;
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -17,12 +22,12 @@ export const metadata: Metadata = {
 };
 
 export default function BirdsByLocationPage() {
-  const popularStates = ["california", "texas", "florida", "new-york", "arizona", "colorado"];
-  const popular = US_STATES_DATA.filter((s) => popularStates.includes(s.slug));
+  const popularStates = ["california", "texas", "florida", "arizona", "colorado", "michigan"];
+  const popular = guides.filter((s) => popularStates.includes(s.slug));
   const image = getBirdImage("american-robin");
   const jsonLd = [
     { "@context": "https://schema.org", "@type": "CollectionPage", name: title, description, url: `${SITE.origin}/birds-by-location`,
-      hasPart: US_STATES_DATA.map((s) => ({ "@type": "WebPage", name: `Birds in ${s.name}`, url: `${SITE.origin}/birds-by-location/${s.slug}` })) },
+      hasPart: guides.map((s) => ({ "@type": "WebPage", name: `Birds in ${s.name}`, url: `${SITE.origin}/birds-by-location/${s.slug}` })) },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE.origin },
       { "@type": "ListItem", position: 2, name: "Birds by state", item: `${SITE.origin}/birds-by-location` },
@@ -38,14 +43,14 @@ export default function BirdsByLocationPage() {
         <section className="hero" style={{ paddingBottom: "40px" }}>
           <div className="hero-badge">
             <span className="hero-badge-dot" />
-            50 states · 600+ species
+            {guides.length} state guides
           </div>
           <h1>
             Birds by <em>State</em>
           </h1>
           <p className="hero-sub">
             Browse birds by state to see which species visit backyards where you live: the common birds,
-            what arrives and leaves each month, and the best bird-watching spots in all 50 states.
+            what arrives and leaves each month, and the best bird-watching spots in {guides.length} states so far.
           </p>
         </section>
 
@@ -70,16 +75,16 @@ export default function BirdsByLocationPage() {
         {/* Popular Locations */}
         <section className="loc-section">
           <div className="loc-section-header">
-            <h2>Popular states for birding</h2>
-            <p>The most-searched states for backyard birding and bird watching</p>
+            <h2>Start with one of these states</h2>
+            <p>Guides for some of the most varied birding states</p>
           </div>
           <div className="state-directory" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))" }}>
             {popular.map((s) => (
-              <a key={s.slug} href={`/birds-by-location/${s.slug}`} className="state-card">
+              <Link key={s.slug} href={`/birds-by-location/${s.slug}`} className="state-card">
                 <span className="state-card-abbr">{s.abbr}</span>
                 <span className="state-card-name">{s.name}</span>
                 <span className="state-card-count">{s.speciesCount}+ species</span>
-              </a>
+              </Link>
             ))}
           </div>
         </section>
@@ -88,23 +93,23 @@ export default function BirdsByLocationPage() {
         <section className="loc-section">
           <div className="loc-section-header">
             <h2>Birds by state and region</h2>
-            <p>Find birds across the four major flyways and regions of the United States</p>
+            <p>Every published state guide, grouped by region</p>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: "40px" }}>
-            {(Object.entries(REGIONS) as [string, typeof US_STATES_DATA][]).map(([region, states]) => (
+            {(Object.entries(REGIONS) as [string, typeof US_STATES_DATA][]).map(([region, all]) => [region, all.filter((s) => guides.some((g) => g.slug === s.slug))] as const).filter(([, states]) => states.length > 0).map(([region, states]) => (
               <div key={region}>
                 <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "16px" }}>
                   <span className={`legend-dot dot-${region.toLowerCase()}`} style={{ width: "12px", height: "12px" }} />
                   <h3 style={{ fontSize: "20px", fontWeight: 700 }}>{region}</h3>
-                  <small style={{ color: "var(--text-muted)" }}>{states.length} states</small>
+                  <small style={{ color: "var(--text-muted)" }}>{states.length} {states.length === 1 ? "guide" : "guides"}</small>
                 </div>
                 <div className="state-directory" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))" }}>
                   {states.map((s) => (
-                    <a key={s.slug} href={`/birds-by-location/${s.slug}`} className="state-card">
+                    <Link key={s.slug} href={`/birds-by-location/${s.slug}`} className="state-card">
                       <span className="state-card-abbr">{s.abbr}</span>
                       <span className="state-card-name">{s.name}</span>
                       <span className="state-card-count">{s.speciesCount}+ species</span>
-                    </a>
+                    </Link>
                   ))}
                 </div>
               </div>
@@ -186,7 +191,7 @@ export default function BirdsByLocationPage() {
               </p>
               <p>
                 Whether you&apos;re setting up your first bird feeder, planning a birding trip, or trying to identify a
-                bird you spotted in your yard, start by selecting your state on the map above. For sightings reported in
+                bird you spotted in your yard, start by selecting your state, or the nearest one with a guide, on the map above. For sightings reported in
                 the last few days, check{" "}
                 <a href="https://ebird.org/explore" rel="noopener noreferrer" target="_blank">eBird</a>, the Cornell Lab of Ornithology&rsquo;s checklist database that our state data comes from.
               </p>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "../components/SafeLink";
 import { EditorialPage, editorialMetadata } from "../components/Editorial";
 import { TOOLS } from "../components/ToolLinks";
 import { miscEditorial } from "../../data/editorial/misc";

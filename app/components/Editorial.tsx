@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { EditorialContent } from "../../data/editorial/types";
-import Link from "next/link";
+import Link from "./SafeLink";
 import { SITE } from "../../lib/url-registry";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
@@ -162,7 +162,7 @@ export function EditorialPage({ content, eyebrow, breadcrumbs, children, extraJs
         <JsonLd blocks={blocks} />
         {breadcrumbs.length > 0 && <div className="breadcrumb">
           <Link href="/">Home</Link>
-          {breadcrumbs.slice(0, -1).map((b) => (<span key={b.path}> / <Link href={b.path}>{b.name}</Link></span>))}
+          {breadcrumbs.slice(0, -1).map((b) => (<span key={b.path}> / <Link href={b.path} whenRetired="text">{b.name}</Link></span>))}
           {last && <span> / {last.name}</span>}
         </div>}
         {hero ?? (

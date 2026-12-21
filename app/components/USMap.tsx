@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { isLiveHref } from "../../lib/retired-paths";
 import { US_STATES_DATA, REGIONS } from "../../data/us-states-data";
 
 /**
@@ -33,7 +34,7 @@ export function USMap() {
         {hovered ? (
           <span>{STATE_BY_SLUG_LABEL(hovered)}</span>
         ) : (
-          <span className="us-map-label-hint">Hover or tap a state to explore birds in your area</span>
+          <span className="us-map-label-hint">Choose a highlighted state to see its birds</span>
         )}
       </div>
 
@@ -50,7 +51,11 @@ export function USMap() {
         role="group"
         aria-label="Interactive map of United States — select a state to see local birds"
       >
-        {tiles.map((s) => (
+        {tiles.map((s) => !isLiveHref(`/birds-by-location/${s.slug}`) ? (
+          <span key={s.slug} className="us-map-tile is-empty" style={{ gridColumn: `${s.gridCol + 1} / span 1`, gridRow: `${s.gridRow + 1} / span 1` }} title={`${s.name}: no guide yet`}>
+            <span className="tile-abbr">{s.abbr}</span>
+          </span>
+        ) : (
           <a
             key={s.slug}
             href={`/birds-by-location/${s.slug}`}
@@ -76,7 +81,7 @@ export function USMap() {
           <div key={region} className="legend-item">
             <span className={`legend-dot dot-${region.toLowerCase()}`} />
             <span>{region}</span>
-            <small>{states.length} states</small>
+            <small>{states.filter((s) => isLiveHref(`/birds-by-location/${s.slug}`)).length} guides</small>
           </div>
         ))}
       </div>

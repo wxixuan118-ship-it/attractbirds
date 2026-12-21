@@ -1,4 +1,5 @@
-import Link from "next/link";
+import Link from "./SafeLink";
+import { isLiveHref } from "../../lib/retired-paths";
 import type { FoodArticle } from "../../data/articles/types";
 import { birdFoodArticles, foodArticles } from "../../data/articles";
 import { FOOD_BIRD_PHOTOS } from "../../data/articles/food-birds";
@@ -38,7 +39,7 @@ function MoreAnswers({ article }: { article: FoodArticle }) {
   return (
     <section className="loc-section loc-prose">
       <div className="loc-section-header"><h2>{article.bird ? `Other foods and ${article.bird.plural}` : `${capital(article.food)} and other foods, bird by bird`}</h2></div>
-      <div className="prose"><ul className="prose-list">{links.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul></div>
+      <div className="prose"><ul className="prose-list">{links.filter((l) => isLiveHref(l.href)).map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul></div>
     </section>
   );
 }

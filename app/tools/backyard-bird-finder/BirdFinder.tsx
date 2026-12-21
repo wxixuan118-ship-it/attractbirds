@@ -1,4 +1,5 @@
 "use client";
+import Link from "../../components/SafeLink";
 import { useState } from "react";
 import { getSeasonalPattern, isEarlyMigrant, monthlyPresence, stateClimate } from "../../../data/bird-seasonality";
 
@@ -86,7 +87,7 @@ export function BirdFinder({ birds, states }: { birds: FinderBird[]; states: Fin
             <BirdList title="Seasonal visitors" intro="Here this month for the breeding season or the winter." birds={groups.seasonal} />
             <BirdList title="Passing through" intro="Migrants that stop over in spring or fall." birds={groups.migrant} />
             <BirdList title={`Arriving in ${MONTHS[(month + 1) % 12]}`} intro="Not here yet — get feeders and nectar ready." birds={groups.next} />
-            <p><a href={`/birds-by-location/${state}`}>See eBird-ranked birds for {stateName} →</a></p>
+            <p><Link href={`/birds-by-location/${state}`}>See eBird-ranked birds for {stateName} →</Link></p>
           </>
         )}
       </div>

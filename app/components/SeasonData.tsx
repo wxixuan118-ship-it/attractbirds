@@ -1,4 +1,5 @@
-import Link from "next/link";
+import Link from "./SafeLink";
+import { isLiveHref } from "../../lib/retired-paths";
 import { classifyPresence, getStateOccurrences, relativeByMonth, MONTH_NAMES, OCCURRENCE_STATES } from "../../lib/occurrence-data";
 import { birdInStateHref } from "../../lib/indexing";
 import { US_STATES_DATA } from "../../data/us-states-data";
@@ -37,7 +38,7 @@ function BirdList({ stateSlug, birds }: { stateSlug: string; birds: SeasonBird[]
     <>
       {birds.slice(0, PER_LIST).map((b, i) => {
         const href = b.slug ? birdInStateHref(stateSlug, b.slug) : null;
-        return <span key={b.name}>{i > 0 && ", "}{href ? <Link href={href}>{b.name}</Link> : b.name}</span>;
+        return <span key={b.name}>{i > 0 && ", "}{href ? <Link href={href} whenRetired="text">{b.name}</Link> : b.name}</span>;
       })}
     </>
   );
@@ -49,7 +50,7 @@ export function SeasonStateBirds({ season }: { season: string }) {
   const states = [...US_STATES_DATA].sort((a, b) => a.name.localeCompare(b.name)).filter((s) => OCCURRENCE_STATES.includes(s.slug))
     .map((s) => ({ state: s, birds: seasonBirds(s.slug, season) }))
     .filter((s) => s.birds.length > 0);
-  const others = [...US_STATES_DATA].sort((a, b) => a.name.localeCompare(b.name)).filter((s) => !states.some((x) => x.state.slug === s.slug));
+  const others = [...US_STATES_DATA].sort((a, b) => a.name.localeCompare(b.name)).filter((s) => !states.some((x) => x.state.slug === s.slug) && isLiveHref(`/birds-by-location/${s.slug}`));
   return (
     <section className="loc-section loc-prose">
       <div className="loc-section-header">
@@ -66,7 +67,7 @@ export function SeasonStateBirds({ season }: { season: string }) {
           const label = `${name} birds in ${state.name}`;
           return (
             <div key={state.slug}>
-              <h3><Link href={`/birds-by-location/${state.slug}`} title={label}>{label}</Link> ({birds.length} species)</h3>
+              <h3><Link href={`/birds-by-location/${state.slug}`} title={label} whenRetired="text">{label}</Link> ({birds.length} species)</h3>
               {visitors.length > 0 && <p><strong>Here for {season}:</strong> <BirdList stateSlug={state.slug} birds={visitors} /></p>}
               {residents.length > 0 && <p><strong>Year-round:</strong> <BirdList stateSlug={state.slug} birds={residents} /></p>}
             </div>

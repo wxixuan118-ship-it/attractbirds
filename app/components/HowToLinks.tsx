@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "./SafeLink";
 import { HOW_TO_URLS } from "../../lib/url-registry";
 
 const GUIDE_LABELS: Record<string, string> = {

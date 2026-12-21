@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "../components/SafeLink";
+import { isLiveHref } from "../../lib/retired-paths";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { feederComparisons, feederFoods, feederGuides, feederProblems } from "../../data/pilot-feeders";
@@ -16,10 +17,12 @@ type Img = { src: string; width: number; height: number; credit: string; creditU
 const hero = (topicImages as Record<string, Img>)["hopper-feeder"];
 const birdName = (slug: string) => pilotBirds.find((b) => b.slug === slug)?.commonName ?? slug.replaceAll("-", " ");
 
+const capitalize = (s: string) => s[0].toUpperCase() + s.slice(1).replaceAll("-", " ");
+
 export default function Feeders() {
   const jsonLd = [
     { "@context": "https://schema.org", "@type": "CollectionPage", name: title, description, url: `${SITE.origin}/feeders`,
-      hasPart: feederGuides.map((f) => ({ "@type": "WebPage", name: f.name, url: `${SITE.origin}/feeders/${f.slug}` })) },
+      hasPart: feederGuides.filter((f) => isLiveHref(`/feeders/${f.slug}`)).map((f) => ({ "@type": "WebPage", name: f.name, url: `${SITE.origin}/feeders/${f.slug}` })) },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE.origin },
       { "@type": "ListItem", position: 2, name: "Feeders", item: `${SITE.origin}/feeders` },
@@ -56,8 +59,27 @@ export default function Feeders() {
             <h2>The main types of bird feeders</h2>
             <p>What each design is, the birds it suits and the foods it holds.</p>
           </div>
+          <div className="feeder-table-wrap">
+            <table className="feeder-table">
+              <thead><tr><th scope="col">Feeder</th><th scope="col">Birds it suits</th><th scope="col">Food it holds</th><th scope="col">Watch out for</th></tr></thead>
+              <tbody>
+                {feederGuides.map((f) => (
+                  <tr key={f.slug}>
+                    <th scope="row"><Link href={`/feeders/${f.slug}`} whenRetired="text">{f.name}</Link></th>
+                    <td>{f.bestFor.map(birdName).join(", ")}</td>
+                    <td>{f.foods.map((food) => (feederFoods as Record<string, { name: string }>)[food]?.name ?? capitalize(food)).join(", ")}</td>
+                    <td>{f.limitations[0]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="loc-section">
+          <div className="loc-section-header"><h2>In-depth feeder guides</h2></div>
           <div className="index-grid">
-            {feederGuides.map((f) => (
+            {feederGuides.filter((f) => isLiveHref(`/feeders/${f.slug}`)).map((f) => (
               <Link className="index-card" href={`/feeders/${f.slug}`} key={f.slug}>
                 <small>Feeder type</small>
                 <h3>{f.name}</h3>
