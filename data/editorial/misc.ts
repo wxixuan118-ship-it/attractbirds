@@ -174,17 +174,17 @@ export const miscEditorial: Record<string, EditorialContent> = {
 
   "/tools": {
     path: "/tools", keyword: "bird feeding tools",
-    title: "Bird Feeding Tools: Feeder, Nectar & Backyard Bird Planners",
+    title: "Bird Feeding Tools: Feeder and Nectar Calculators",
     h1: "Bird feeding tools",
-    description: "Free bird feeding tools: plan a feeder station, mix hummingbird nectar for any feeder size, and see which backyard birds are in your state this month.",
+    description: "Free bird feeding tools: plan a feeder station for your yard, budget and birds, and mix hummingbird or oriole nectar for any feeder size.",
     image: timg("hummingbird-feeder", "Hummingbird at a nectar feeder — one of the bird feeding tools here mixes nectar for any feeder size"),
     intro: [
-      "These bird feeding tools turn the rules on this site into quick answers: how many feeders to start with, how much sugar goes into a hummingbird feeder, and which birds to expect in your state this month.",
-      "Every tool applies published guidance — Project FeederWatch on feeders, foods and cleaning [1][2] — and the bird finder uses the same state-by-state seasonality behind the Birds by Location pages, which are checked against eBird records [6].",
+      "These bird feeding tools turn the rules on this site into quick answers: how many feeders to start with, which types suit your birds, and how much sugar goes into a hummingbird feeder.",
+      "Every tool applies published guidance from Project FeederWatch on feeders, foods and cleaning [1][2]. To see which birds to plan for, open your state\'s guide, which is checked against eBird records [6].",
     ],
     sections: [
       { heading: "How to use these bird feeding tools", paragraphs: [
-        "Start with the backyard bird finder to see who is actually around, then match food to those birds: black-oil sunflower for cardinals, chickadees, finches and sparrows, nyjer for goldfinches, suet for woodpeckers, and nectar for hummingbirds and orioles [1]. The feeder calculator then sizes the station, and the nectar calculator gets the sugar-to-water ratio right. Whatever you set up, keep it clean: seed feeders every week or two, hummingbird feeders every couple of days [1].",
+        "Start with your state guide to see who is actually around, then match food to those birds: black-oil sunflower for cardinals, chickadees, finches and sparrows, nyjer for goldfinches, suet for woodpeckers, and nectar for hummingbirds and orioles [1]. The feeder calculator then sizes the station, and the nectar calculator gets the sugar-to-water ratio right. Whatever you set up, keep it clean: seed feeders every week or two, hummingbird feeders every couple of days [1].",
       ]},
     ],
     faq: [

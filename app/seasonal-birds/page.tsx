@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "../components/SafeLink";
+import { isLiveHref } from "../../lib/retired-paths";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { SEASONS, seasonSlugs, indexedSeasonalBirds } from "../../lib/seasonal-repository";
@@ -23,7 +24,7 @@ export default function SeasonalBirdsHub() {
   const image = getBirdImage("american-goldfinch");
   const jsonLd = [
     { "@context": "https://schema.org", "@type": "CollectionPage", name: title, description, url: `${SITE.origin}/seasonal-birds`,
-      hasPart: seasonSlugs.map((slug) => ({ "@type": "WebPage", name: `${SEASONS[slug].name} birds`, url: `${SITE.origin}/seasonal-birds/${slug}` })) },
+      hasPart: seasonSlugs.filter((slug) => isLiveHref(`/seasonal-birds/${slug}`)).map((slug) => ({ "@type": "WebPage", name: `${SEASONS[slug].name} birds`, url: `${SITE.origin}/seasonal-birds/${slug}` })) },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE.origin },
       { "@type": "ListItem", position: 2, name: "Seasonal birds", item: `${SITE.origin}/seasonal-birds` },
@@ -60,7 +61,7 @@ export default function SeasonalBirdsHub() {
           <div className="prose">
             {seasonSlugs.map((slug) => (
               <p key={slug}>
-                <strong><Link href={`/seasonal-birds/${slug}`}>{SEASONS[slug].name} birds</Link> ({SEASONS[slug].months}).</strong> {SEASON_COPY[slug]}
+                <strong><Link href={`/seasonal-birds/${slug}`} whenRetired="text">{SEASONS[slug].name} birds</Link> ({SEASONS[slug].months}).</strong> {SEASON_COPY[slug]}
               </p>
             ))}
           </div>
@@ -98,7 +99,7 @@ export default function SeasonalBirdsHub() {
           </div>
           <div className="chip-list" style={{ marginTop: "16px" }}>
             <Link href="/birds-by-location">Birds by state →</Link>
-            <Link href="/tools/backyard-bird-finder">Backyard bird finder →</Link>
+            <Link href="/migration">Bird migration dates →</Link>
             <Link href="/plants">Plants for birds →</Link>
             <Link href="/feeders">Feeder guide →</Link>
           </div>

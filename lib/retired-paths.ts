@@ -1,6 +1,5 @@
 // Retired URLs from the 2026-10-23 Search Console coverage export.
 export const RETIRED_PATHS = new Set<string>([
-  "/birds-by-location",
   "/birds-by-location/alabama",
   "/birds-by-location/alaska",
   "/birds-by-location/arkansas",
@@ -91,7 +90,6 @@ export const RETIRED_PATHS = new Set<string>([
   "/birds/white-winged-dove",
   "/birds/woodhouses-scrub-jay",
   "/birds/yellow-bellied-sapsucker",
-  "/feeders",
   "/feeders/compare/platform-vs-tube",
   "/feeders/finch-mesh-feeder",
   "/feeders/for/downy-woodpecker",
@@ -117,16 +115,18 @@ export const RETIRED_PATHS = new Set<string>([
   "/how-to-attract/mourning-dove",
   "/how-to-attract/species",
   "/how-to-attract/tufted-titmouse",
-  "/plants",
   "/plants/bird-of-paradise",
   "/plants/for/house-finch",
   "/plants/for/ruby-throated-hummingbird",
   "/plants/winterberry",
-  "/seasonal-birds",
   "/seasonal-birds/winter",
-  "/tools",
   "/tools/backyard-bird-finder",
 ]);
+
+/** For filtering link lists: false when the href points to a retired page. */
+export function isLiveHref(href: string): boolean {
+  return !isRetiredPath(href.split(/[?#]/)[0]);
+}
 
 export function isRetiredPath(pathname: string): boolean {
   return RETIRED_PATHS.has(pathname.replace(/\/+$/, "") || "/");

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "../../components/SafeLink";
+import { isLiveHref } from "../../../lib/retired-paths";
 import { notFound } from "next/navigation";
 import { Header } from "../../components/Header";
 import { Footer } from "../../components/Footer";
@@ -72,6 +73,7 @@ function StateData({ bird }: { bird: BirdPageData }) {
                 {r.presence !== "resident" && r.months.length > 0 && <span className="loc-bird-meta">Active {r.months[0]}–{r.months[r.months.length - 1]}</span>}
               </>
             );
+            if (!isLiveHref(`/birds-by-location/${r.state}`)) return <div key={r.state} className="loc-bird-card">{body}</div>;
             return <Link key={r.state} href={`/birds-by-location/${r.state}`} className="loc-bird-card" style={{ textDecoration: "none" }}>{body}</Link>;
           })}
         </div>

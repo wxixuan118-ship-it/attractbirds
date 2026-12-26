@@ -1,38 +1,8 @@
-import Link from "next/link";
+import Link from "./SafeLink";
 import { SITE, URL_REGISTRY } from "../../lib/url-registry";
 import { US_STATES_DATA } from "../../data/us-states-data";
 import { SEASONS, seasonSlugs } from "../../lib/seasonal-repository";
-
-const links = {
-  Birds: [
-    { label: "Bird Encyclopedia", href: "/birds" },
-    { label: "By Location", href: "/birds-by-location" },
-    { label: "Seasonal Birds", href: "/seasonal-birds" },
-    { label: "Migration Dates", href: URL_REGISTRY.migration.hub },
-    { label: "Attraction Guides", href: "/birds" },
-    { label: "Oriole Birds", href: URL_REGISTRY.birds.oriole },
-  ],
-  Garden: [
-    { label: "Bird-Friendly Plants", href: "/plants" },
-    { label: "Feeder Guide", href: "/feeders" },
-    { label: "Water Sources", href: "/#planner" },
-    { label: "Nesting & Shelter", href: "/birds" },
-    { label: "Bird Food Guide", href: "/bird-food" },
-    { label: "Bird of Paradise Plant", href: "/plants/bird-of-paradise" },
-  ],
-  Tools: [
-    { label: "AI Yard Planner", href: "/#planner" },
-    { label: "Problem Diagnosis", href: "/bird-problems/no-birds-at-feeder" },
-    { label: "Species Identifier", href: "/birds" },
-    { label: "Seasonal Calendar", href: "/seasonal-birds" },
-    { label: "All Tools", href: URL_REGISTRY.tools.hub },
-    { label: "Backyard Bird Finder", href: URL_REGISTRY.tools.birdFinder },
-    { label: "Nectar Calculator", href: URL_REGISTRY.tools.nectarCalculator },
-    { label: "Feeder Planner", href: URL_REGISTRY.tools.feederCalculator },
-    { label: "How to Attract Birds", href: URL_REGISTRY.howTo.hub },
-    { label: "Species Attraction Guides", href: "/how-to-attract/species" },
-  ],
-};
+import { FOOTER_COLUMNS } from "../../lib/site-structure";
 
 const statesByName = [...US_STATES_DATA].sort((a, b) => a.name.localeCompare(b.name));
 
@@ -51,10 +21,10 @@ export function Footer({ showPartners = false, showDirectory = false }: { showPa
             </Link>
             <p>Build a bird-friendly backyard — personalized for where you live, what you have, and which birds you love.</p>
           </div>
-          {Object.entries(links).map(([section, items]) => (
-            <div className="footer-col" key={section}>
-              <h4>{section}</h4>
-              {items.map((item) => (
+          {FOOTER_COLUMNS.map(({ heading, links }) => (
+            <div className="footer-col" key={heading}>
+              <h4>{heading}</h4>
+              {links.map((item) => (
                 <Link href={item.href} key={item.label}>{item.label}</Link>
               ))}
             </div>

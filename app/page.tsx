@@ -1,4 +1,5 @@
-import Link from "next/link";
+import Link from "./components/SafeLink";
+import { isLiveHref } from "../lib/retired-paths";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { PlannerForm } from "./components/PlannerForm";
@@ -27,8 +28,8 @@ const ICONS = {
 };
 
 const entries = [
-  { icon: ICONS.pin, title: "Birds by state", copy: "Which birds live near you and in which months, for all 50 states.", href: URL_REGISTRY.locations.hub, cta: "Pick your state" },
-  { icon: ICONS.calendar, title: "Birds by season", copy: "What arrives, nests and leaves in spring, summer, fall and winter, state by state.", href: URL_REGISTRY.seasonal.hub, cta: "Choose a season" },
+  { icon: ICONS.pin, title: "Birds by state", copy: "Which birds live near you and in which months, state by state.", href: URL_REGISTRY.locations.hub, cta: "Pick your state" },
+  { icon: ICONS.calendar, title: "Birds by season", copy: "What arrives, nests and leaves as the seasons change, state by state.", href: URL_REGISTRY.seasonal.hub, cta: "Choose a season" },
   { icon: ICONS.book, title: "Bird encyclopedia", copy: "Sourced profiles of U.S. backyard birds: food, feeders, plants and range.", href: URL_REGISTRY.birds.hub, cta: "Browse the birds" },
   { icon: ICONS.feeder, title: "Feeder tools", copy: "A feeder calculator, every feeder type, and the food each bird prefers.", href: URL_REGISTRY.tools.feederCalculator, cta: "Open the tools" },
 ];
@@ -84,6 +85,9 @@ export default async function Home() {
     const summary = content.steps?.[i]?.text.replace(/\s*\[\d+\]/g, "");
     return { ...s, num: `0${num}`, title, summary, guide: STEP_GUIDES[i] };
   });
+  const stateGuides = US_STATES_DATA.filter((s) => isLiveHref(URL_REGISTRY.locations.state(s.slug))).length;
+  const seasons = seasonSlugs.filter((season) => isLiveHref(URL_REGISTRY.seasonal.season(season)));
+  const profiles = published.filter((b) => isLiveHref(URL_REGISTRY.birds.detail(b.slug))).length;
   const stateSection = content.sections.find((s) => !/^Step \d/.test(s.heading));
   const blocks = editorialJsonLd(content, [], [{ "@context": "https://schema.org", "@type": "WebSite", name: SITE.brand, url: SITE.origin }]);
   const img = content.image;
@@ -128,9 +132,9 @@ export default async function Home() {
             )}
           </div>
           <dl className="home-stats">
-            <div><dt>{US_STATES_DATA.length}</dt><dd>state bird guides</dd></div>
-            <div><dt>{seasonSlugs.length}</dt><dd>season guides, state by state</dd></div>
-            <div><dt>{published.length}</dt><dd>backyard species profiled</dd></div>
+            <div><dt>{stateGuides}</dt><dd>state bird guides</dd></div>
+            <div><dt>{seasons.length}</dt><dd>season guides, state by state</dd></div>
+            <div><dt>{profiles}</dt><dd>backyard species profiled</dd></div>
             <div><dt>{OCCURRENCE_STATES.length}</dt><dd>states ranked from eBird records</dd></div>
           </dl>
         </section>
@@ -187,7 +191,7 @@ export default async function Home() {
               <span><i className="is-ranked" />Ranked from eBird records</span>
               <span><i />State guide</span>
             </div>
-            <Link href={URL_REGISTRY.locations.hub} className="home-link">All 50 states →</Link>
+            <Link href={URL_REGISTRY.locations.hub} className="home-link">All state guides →</Link>
           </div>
           <StateTileMap />
         </section>
@@ -200,7 +204,7 @@ export default async function Home() {
             <Link href={URL_REGISTRY.seasonal.hub} className="home-link">All seasons →</Link>
           </div>
           <div className="home-card-grid">
-            {seasonSlugs.map((season) => (
+            {seasons.map((season) => (
               <Link className="home-card" href={URL_REGISTRY.seasonal.season(season)} key={season} title={`${SEASONS[season].name} birds by state`}>
                 <span className="home-card-kicker">{SEASONS[season].months}</span>
                 <h3>{SEASONS[season].name} birds</h3>
@@ -215,7 +219,7 @@ export default async function Home() {
           <div className="home-wrap home-section">
             <div className="home-section-head">
               <h2>Backyard birds you can attract</h2>
-              <Link href={URL_REGISTRY.birds.hub} className="home-link">All {published.length} birds →</Link>
+              <Link href={URL_REGISTRY.birds.hub} className="home-link">All backyard birds →</Link>
             </div>
             <div className="home-bird-grid">
               {birds.map((b) => (
@@ -237,7 +241,7 @@ export default async function Home() {
             <Link href={URL_REGISTRY.howTo.hub} className="home-link">All attraction guides →</Link>
           </div>
           <ul className="home-link-grid">
-            {HOW_TO_URLS.map(({ slug }) => (
+            {HOW_TO_URLS.filter(({ slug }) => isLiveHref(URL_REGISTRY.howTo.guide(slug))).map(({ slug }) => (
               <li key={slug}><Link href={URL_REGISTRY.howTo.guide(slug)}>{guideLabels[slug] ?? slug}</Link></li>
             ))}
             {speciesGuides.map(([slug, label]) => (

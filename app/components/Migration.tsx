@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "./SafeLink";
 import type { ReactNode } from "react";
 import type { MigrationContent, MigrationSection, MigrationTable } from "../../data/migration-content/types";
 import type { MigrationHubContent } from "../../data/migration-content/hubs";
@@ -151,7 +151,7 @@ function DateTable({ data, table, sources }: { data: StateMigration; table: Migr
         <tbody>
           {table.rows.map((row) => (
             <tr key={row.label}>
-              <th scope="row">{row.href ? <Link href={row.href}>{row.label}</Link> : row.label}</th>
+              <th scope="row">{row.href ? <Link href={row.href} whenRetired="text">{row.label}</Link> : row.label}</th>
               {table.columns.map(([label, field]) => <td key={label}>{cell(data, row.scope, field)}</td>)}
               <td><Copy text={fillMigrationTokens(data, row.note)} sources={sources} /></td>
             </tr>
@@ -209,7 +209,7 @@ export function Breadcrumbs({ crumbs }: { crumbs: { name: string; path: string }
   return (
     <nav className="breadcrumb" aria-label="Breadcrumb">
       <Link href="/">Home</Link>
-      {crumbs.slice(0, -1).map((c) => <span key={c.path}> › <Link href={c.path}>{c.name}</Link></span>)}
+      {crumbs.slice(0, -1).map((c) => <span key={c.path}> › <Link href={c.path} whenRetired="text">{c.name}</Link></span>)}
       <span> › {crumbs[crumbs.length - 1].name}</span>
     </nav>
   );

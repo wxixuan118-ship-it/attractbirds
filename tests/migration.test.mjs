@@ -125,7 +125,7 @@ test("arrival dates progress from south to north", () => {
 
 test("migration pages are linked from the home page, footer, state guides and bird profiles", async () => {
   assert.match((await render("/")).body, /href="\/migration"[^>]*class="home-link"/);
-  assert.equal([...(await render("/birds")).body.matchAll(/<a\b[^>]*href="\/migration"[^>]*>Migration Dates</g)].length, 2, "header and footer");
+  assert.equal([...(await render("/birds")).body.matchAll(/<a\b[^>]*href="\/migration"[^>]*>Migration dates</g)].length, 3, "desktop menu, mobile menu and footer");
   assert.match((await render("/birds-by-location/texas")).body, /href="\/migration\/hummingbirds\/texas"/);
   assert.match((await render("/birds/ruby-throated-hummingbird")).body, /href="\/migration\/hummingbirds\/ohio"/);
   assert.match((await render("/birds/baltimore-oriole")).body, /href="\/migration\/orioles\/ohio"/);

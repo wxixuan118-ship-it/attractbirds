@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "../../components/SafeLink";
+import { isLiveHref } from "../../../lib/retired-paths";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Header } from "../../components/Header";
@@ -149,7 +150,7 @@ export default async function StatePage({
         "@type": "ListItem",
         position: i + 1,
         name: bird.commonName,
-        ...((() => { const href = bird.href === undefined ? birdInStateHref(state.slug, bird.slug) : bird.href; return href ? { url: `${SITE.origin}${href}` } : {}; })()),
+        ...((() => { const href = bird.href === undefined ? birdInStateHref(state.slug, bird.slug) : bird.href; return href && isLiveHref(href) ? { url: `${SITE.origin}${href}` } : {}; })()),
       })),
     },
   ];
@@ -341,7 +342,7 @@ export default async function StatePage({
               ))}
             </div>
             <div style={{ marginTop: "24px", display: "flex", gap: "12px", flexWrap: "wrap" }}>
-              <Link href="/feeders/platform-feeder" className="header-cta" style={{ display: "inline-block" }}>
+              <Link href="/feeders" className="header-cta" style={{ display: "inline-block" }}>
                 Find the right feeder →
               </Link>
               <Link href="/plants/native-plants" className="region-pill" style={{ display: "inline-block" }}>
@@ -443,7 +444,7 @@ export default async function StatePage({
                       );
                       const href = bird.slug ? birdInStateHref(state.slug, bird.slug) : null;
                       return href ? (
-                        <Link key={bird.name} href={href} style={{ display: "block" }}>
+                        <Link key={bird.name} href={href} style={{ display: "block" }} whenRetired="text">
                           {label}
                         </Link>
                       ) : (
@@ -499,11 +500,11 @@ export default async function StatePage({
         {/* Cross-links to other states */}
         <section className="loc-section">
           <div className="loc-section-header">
-            <h3>Birds in neighboring states</h3>
+            <h3>More states in the region</h3>
           </div>
           <div className="state-directory" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(160px, 1fr))" }}>
             {US_STATES_DATA.filter(
-              (s) => s.slug !== state.slug && s.region === state.region
+              (s) => s.slug !== state.slug && s.region === state.region && isLiveHref(`/birds-by-location/${s.slug}`)
             )
               .slice(0, 6)
               .map((s) => (

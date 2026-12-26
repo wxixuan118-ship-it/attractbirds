@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "../../components/SafeLink";
 import type { Metadata } from "next";
 import { EditorialPage, editorialMetadata } from "../../components/Editorial";
 import { FeederLinks } from "../../components/FeederLinks";
