@@ -13,5 +13,8 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en"><head>
+        <script defer src="https://stats.anysites.app/script.js" data-website-id="560545cd-566c-40b2-bc82-faea43c6cb2a" />
+      </head>
+      <body>{children}</body></html>;
 }
